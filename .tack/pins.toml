@@ -1,0 +1,25 @@
+[all_follow]
+nixpkgs = "nixpkgs"
+
+[inputs]
+
+[inputs.rust-manifest]
+url = "https://static.rust-lang.org/dist/2026-11-27/channel-rust-1.100.1.toml"
+type = "fixed"
+unpack = "file"
+
+[inputs.nixpkgs]
+url = "github:nixos/nixpkgs/nixos-unstable"
+
+[inputs.fenix]
+url = "github:nix-community/fenix"
+
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+
+[inputs.flake-parts.follows]
+nixpkgs-lib = "nixpkgs"
+
+[inputs.crane]
+url = "github:ipetkov/crane"
+

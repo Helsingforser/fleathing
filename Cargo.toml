@@ -1,0 +1,22 @@
+[package]
+name = "fleathing"
+version = "2026.11.30"
+edition = "2024"
+
+[dependencies]
+# TODO: Use the Cargo version when it is published
+# libbtrfs = "0.0.41"
+libbtrfs = { git = "https://github.com/lucasw93/libbtrfs-project", rev = "30a59be81868f555c5347d3b045b911eb22078d6" }
+clap = { version = "4.6.7", features = ["derive", "env"] }
+color-eyre = "0.6.5"
+jiff = "1.0.3" # Update docs pointing to jiff when upgrading
+log = { version = "0.4.35", features = ["kv"] }
+env_logger = { version = "0.11.12", features = ["kv"] }
+
+[profile.release]
+# From https://github.com/johnthagen/min-sized-rust
+strip = true
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
